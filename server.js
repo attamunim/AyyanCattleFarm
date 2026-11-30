@@ -44,16 +44,18 @@ app.use(
 );
 
 // MySQL connection pool
-const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT) || 3306,
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'mawashi_mandi',
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-});
+const pool = mysql.createPool(
+  process.env.MYSQL_URL || process.env.DATABASE_URL || {
+    host: process.env.DB_HOST || 'localhost',
+    port: parseInt(process.env.DB_PORT) || 3306,
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'mawashi_mandi',
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0,
+  }
+);
 
 // Make pool available to routes
 app.locals.db = pool;
@@ -81,8 +83,8 @@ pool.getConnection()
     connection.release();
   })
   .catch(err => {
-    console.error('\n❌ Database Connection Error: Could not connect to MySQL at localhost:3306.');
-    console.error('   Please ensure MySQL / XAMPP / WAMP is running and the database "mawashi_mandi" exists.');
+    console.error('\n❌ Database Connection Error:', err.message);
+    console.error('   Please verify your database environment variables (MYSQL_URL or DB_HOST/DB_NAME).');
     console.error('   Details:', err.message, '\n');
   });
 
