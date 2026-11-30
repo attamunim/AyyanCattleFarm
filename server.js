@@ -43,19 +43,25 @@ app.use(
   })
 );
 
-// MySQL connection pool
-const pool = mysql.createPool(
-  process.env.MYSQL_URL || process.env.DATABASE_URL || {
-    host: process.env.DB_HOST || 'localhost',
-    port: parseInt(process.env.DB_PORT) || 3306,
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || process.env.MYSQL_DATABASE || (process.env.NODE_ENV === 'production' ? 'railway' : 'mawashi_mandi'),
+// Robust MySQL connection pool configuration
+let dbConfig;
+const rawUrl = process.env.MYSQL_URL || process.env.DATABASE_URL;
+if (rawUrl && typeof rawUrl === 'string' && rawUrl.trim() !== '' && !rawUrl.includes(':@:/') && rawUrl.startsWith('mysql://')) {
+  dbConfig = rawUrl.trim();
+} else {
+  dbConfig = {
+    host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
+    port: parseInt(process.env.DB_PORT || process.env.MYSQLPORT) || 3306,
+    user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
+    password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '',
+    database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'railway',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
-  }
-);
+  };
+}
+
+const pool = mysql.createPool(dbConfig);
 
 // Make pool available to routes
 app.locals.db = pool;
