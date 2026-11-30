@@ -43,11 +43,23 @@ app.use(
   })
 );
 
-// Robust MySQL connection pool configuration
+// Robust MySQL connection pool configuration (with Aiven SSL support)
 let dbConfig;
 const rawUrl = process.env.MYSQL_URL || process.env.DATABASE_URL;
+const isAiven = (rawUrl && rawUrl.includes('aivencloud.com')) || (process.env.DB_HOST && process.env.DB_HOST.includes('aivencloud.com'));
+
 if (rawUrl && typeof rawUrl === 'string' && rawUrl.trim() !== '' && !rawUrl.includes(':@:/') && rawUrl.startsWith('mysql://')) {
-  dbConfig = rawUrl.trim();
+  if (isAiven) {
+    dbConfig = {
+      uri: rawUrl.trim().replace('?ssl-mode=REQUIRED', '').replace('&ssl-mode=REQUIRED', ''),
+      ssl: { rejectUnauthorized: false },
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0,
+    };
+  } else {
+    dbConfig = rawUrl.trim();
+  }
 } else {
   dbConfig = {
     host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
@@ -59,6 +71,9 @@ if (rawUrl && typeof rawUrl === 'string' && rawUrl.trim() !== '' && !rawUrl.incl
     connectionLimit: 10,
     queueLimit: 0,
   };
+  if (isAiven) {
+    dbConfig.ssl = { rejectUnauthorized: false };
+  }
 }
 
 const pool = mysql.createPool(dbConfig);
