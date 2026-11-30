@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
 const flash = require('connect-flash');
 const path = require('path');
 const mysql = require('mysql2/promise');
@@ -205,6 +206,7 @@ if (!sessionSecret && process.env.NODE_ENV === 'production') {
 
 app.use(
   session({
+    store: new MySQLStore({ createDatabaseTable: true }, pool),
     secret: sessionSecret || 'mawashi-secret-2025',
     resave: false,
     saveUninitialized: false,
