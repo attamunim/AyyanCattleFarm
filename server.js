@@ -11,7 +11,6 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Security Headers with Helmet
-// Allow CDN scripts and fonts used by Tailwind and Google Fonts
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -81,109 +80,113 @@ const pool = mysql.createPool(dbConfig);
 // Make pool available to routes
 app.locals.db = pool;
 
-// Test MySQL connection & initialize tables on startup
-pool.getConnection()
-  .then(async (connection) => {
+// Start server IMMEDIATELY so Railway health check passes instantly
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`\n🐄 Ayyan Cattle Farm running at http://0.0.0.0:${PORT}`);
+  console.log(`📊 Admin portal at http://0.0.0.0:${PORT}/admin`);
+  console.log(`   Login: admin / admin123\n`);
+});
+
+// Test MySQL connection & initialize tables in background
+async function initDatabase() {
+  try {
+    const connection = await pool.getConnection();
     console.log('✅ Connected to MySQL database successfully!');
-    try {
-      await connection.query(`
-        CREATE TABLE IF NOT EXISTS animals (
-          id INT AUTO_INCREMENT PRIMARY KEY,
-          tag_id VARCHAR(20) NOT NULL UNIQUE,
-          name VARCHAR(100),
-          category ENUM('cow','buffalo','goat','sheep','camel','feedlot') NOT NULL,
-          breed VARCHAR(100),
-          breed_ur VARCHAR(200),
-          status ENUM('available','reserved','sold') DEFAULT 'available',
-          price DECIMAL(12,2) NOT NULL,
-          weight_kg DECIMAL(8,2),
-          age_years DECIMAL(4,1),
-          teeth VARCHAR(100),
-          milk_yield_liters DECIMAL(6,2),
-          lactation_stage VARCHAR(100),
-          location VARCHAR(200) DEFAULT 'Toba Road, Shorkot, Jhang',
-          vet_certified BOOLEAN DEFAULT TRUE,
-          fmd_vaccinated BOOLEAN DEFAULT TRUE,
-          image_url TEXT,
-          description TEXT,
-          acquisition_cost DECIMAL(12,2),
-          feed_cost DECIMAL(10,2) DEFAULT 0,
-          vet_cost DECIMAL(10,2) DEFAULT 0,
-          buyer_name VARCHAR(200),
-          buyer_whatsapp VARCHAR(30),
-          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-        );
-      `);
 
-      await connection.query(`
-        CREATE TABLE IF NOT EXISTS transactions (
-          id INT AUTO_INCREMENT PRIMARY KEY,
-          sale_id VARCHAR(20) UNIQUE,
-          animal_id INT,
-          buyer_name VARCHAR(200),
-          buyer_whatsapp VARCHAR(30),
-          acquisition_cost DECIMAL(12,2),
-          feed_vet_cost DECIMAL(10,2),
-          sale_price DECIMAL(12,2),
-          net_profit DECIMAL(12,2),
-          settlement_method ENUM('cash','bank_transfer','escrow','installment') DEFAULT 'cash',
-          sold_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-          FOREIGN KEY (animal_id) REFERENCES animals(id) ON DELETE SET NULL
-        );
-      `);
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS animals (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        tag_id VARCHAR(20) NOT NULL UNIQUE,
+        name VARCHAR(100),
+        category ENUM('cow','buffalo','goat','sheep','camel','feedlot') NOT NULL,
+        breed VARCHAR(100),
+        breed_ur VARCHAR(200),
+        status ENUM('available','reserved','sold') DEFAULT 'available',
+        price DECIMAL(12,2) NOT NULL,
+        weight_kg DECIMAL(8,2),
+        age_years DECIMAL(4,1),
+        teeth VARCHAR(100),
+        milk_yield_liters DECIMAL(6,2),
+        lactation_stage VARCHAR(100),
+        location VARCHAR(200) DEFAULT 'Toba Road, Shorkot, Jhang',
+        vet_certified BOOLEAN DEFAULT TRUE,
+        fmd_vaccinated BOOLEAN DEFAULT TRUE,
+        image_url TEXT,
+        description TEXT,
+        acquisition_cost DECIMAL(12,2),
+        feed_cost DECIMAL(10,2) DEFAULT 0,
+        vet_cost DECIMAL(10,2) DEFAULT 0,
+        buyer_name VARCHAR(200),
+        buyer_whatsapp VARCHAR(30),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      );
+    `);
 
-      await connection.query(`
-        CREATE TABLE IF NOT EXISTS expenses (
-          id INT AUTO_INCREMENT PRIMARY KEY,
-          title VARCHAR(200) NOT NULL,
-          category ENUM('feed','veterinary','labor','utilities','maintenance','transport','other') DEFAULT 'feed',
-          amount DECIMAL(12,2) NOT NULL,
-          expense_date DATE NOT NULL,
-          notes TEXT,
-          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        );
-      `);
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS transactions (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        sale_id VARCHAR(20) UNIQUE,
+        animal_id INT,
+        buyer_name VARCHAR(200),
+        buyer_whatsapp VARCHAR(30),
+        acquisition_cost DECIMAL(12,2),
+        feed_vet_cost DECIMAL(10,2),
+        sale_price DECIMAL(12,2),
+        net_profit DECIMAL(12,2),
+        settlement_method ENUM('cash','bank_transfer','escrow','installment') DEFAULT 'cash',
+        sold_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (animal_id) REFERENCES animals(id) ON DELETE SET NULL
+      );
+    `);
 
-      await connection.query(`
-        CREATE TABLE IF NOT EXISTS alerts (
-          id INT AUTO_INCREMENT PRIMARY KEY,
-          animal_tag VARCHAR(20),
-          alert_type ENUM('vaccine_due','weight_deficit','hold_expired','health_check') NOT NULL,
-          message TEXT,
-          priority ENUM('high','medium','low') DEFAULT 'medium',
-          resolved BOOLEAN DEFAULT FALSE,
-          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        );
-      `);
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS expenses (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(200) NOT NULL,
+        category ENUM('feed','veterinary','labor','utilities','maintenance','transport','other') DEFAULT 'feed',
+        amount DECIMAL(12,2) NOT NULL,
+        expense_date DATE NOT NULL,
+        notes TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
 
-      await connection.query(`
-        CREATE TABLE IF NOT EXISTS admin_users (
-          id INT AUTO_INCREMENT PRIMARY KEY,
-          username VARCHAR(50) UNIQUE NOT NULL,
-          password_hash VARCHAR(255) NOT NULL,
-          name VARCHAR(100),
-          role VARCHAR(50) DEFAULT 'admin',
-          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        );
-      `);
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS alerts (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        animal_tag VARCHAR(20),
+        alert_type ENUM('vaccine_due','weight_deficit','hold_expired','health_check') NOT NULL,
+        message TEXT,
+        priority ENUM('high','medium','low') DEFAULT 'medium',
+        resolved BOOLEAN DEFAULT FALSE,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
 
-      await connection.query(`
-        INSERT IGNORE INTO admin_users (username, password_hash, name)
-        VALUES ('admin', '$2b$10$XMvScevCsGBCqIDxiLrYl.J1MRI0ibdG4b4rOu/o7vXOPyRHwkFpq', 'Ayyan Farm Registrar');
-      `);
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS admin_users (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        username VARCHAR(50) UNIQUE NOT NULL,
+        password_hash VARCHAR(255) NOT NULL,
+        name VARCHAR(100),
+        role VARCHAR(50) DEFAULT 'admin',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
 
-      console.log('✅ All database tables verified and initialized successfully!');
-    } catch (tblErr) {
-      console.error('Table init error:', tblErr.message);
-    }
+    await connection.query(`
+      INSERT IGNORE INTO admin_users (username, password_hash, name)
+      VALUES ('admin', '$2b$10$XMvScevCsGBCqIDxiLrYl.J1MRI0ibdG4b4rOu/o7vXOPyRHwkFpq', 'Ayyan Farm Registrar');
+    `);
+
+    console.log('✅ All database tables verified and initialized successfully!');
     connection.release();
-  })
-  .catch(err => {
-    console.error('\n❌ Database Connection Error:', err.message);
-    console.error('   Please verify your database environment variables (MYSQL_URL or DB_HOST/DB_NAME).');
-    console.error('   Details:', err.message, '\n');
-  });
+  } catch (err) {
+    console.error('\n❌ Database Connection / Init Error:', err.message);
+  }
+}
+initDatabase();
 
 // View engine
 app.set('view engine', 'ejs');
@@ -207,9 +210,9 @@ app.use(
     saveUninitialized: false,
     cookie: {
       maxAge: 24 * 60 * 60 * 1000,
-      httpOnly: true, // Mitigate XSS cookie theft
-      sameSite: 'lax', // Mitigate CSRF
-      secure: process.env.NODE_ENV === 'production', // true over HTTPS
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
     },
   })
 );
@@ -218,7 +221,6 @@ app.use(flash());
 // CSRF Protection middleware
 const csrfProtection = csrf({ cookie: false });
 
-// Apply CSRF to form/admin routes, exclude stateless /api
 app.use((req, res, next) => {
   if (req.path.startsWith('/api/')) {
     return next();
@@ -253,19 +255,13 @@ app.use((req, res) => {
   res.status(404).send('<h1>404 - Page not found</h1><a href="/">← Back to Ayyan Cattle Farm</a>');
 });
 
-// Generic & Sanitized Error Handler (Prevent Stack Trace & Internal DB Leakage)
+// Generic & Sanitized Error Handler
 app.use((err, req, res, next) => {
   console.error('Unhandled Application Error:', err);
   if (res.headersSent) {
     return next(err);
   }
   res.status(500).send('<h1>500 - Server Error</h1><p>An unexpected error occurred. Please contact the administrator.</p>');
-});
-
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`\n🐄 Ayyan Cattle Farm running at http://0.0.0.0:${PORT}`);
-  console.log(`📊 Admin portal at http://0.0.0.0:${PORT}/admin`);
-  console.log(`   Login: admin / admin123\n`);
 });
 
 module.exports = { app, pool };
