@@ -180,7 +180,7 @@ router.post('/login', loginLimiter, async (req, res) => {
     res.redirect('/admin/dashboard');
   } catch (err) {
     console.error('Login error:', err);
-    req.flash('error', 'An error occurred during authentication. Please try again.');
+    req.flash('error', 'Login Error: ' + err.message);
     res.redirect('/admin/login');
   }
 });
