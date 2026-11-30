@@ -1,10 +1,10 @@
 require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
-const MySQLStore = require('express-mysql-session')(session);
 const flash = require('connect-flash');
 const path = require('path');
 const mysql = require('mysql2/promise');
+const bcrypt = require('bcrypt');
 const helmet = require('helmet');
 const csrf = require('csurf');
 
@@ -176,10 +176,12 @@ async function initDatabase() {
       );
     `);
 
+    const adminPasswordHash = await bcrypt.hash('admin123', 10);
     await connection.query(`
-      INSERT IGNORE INTO admin_users (username, password_hash, name)
-      VALUES ('admin', '$2b$10$XMvScevCsGBCqIDxiLrYl.J1MRI0ibdG4b4rOu/o7vXOPyRHwkFpq', 'Ayyan Farm Registrar');
-    `);
+      INSERT INTO admin_users (username, password_hash, name)
+      VALUES ('admin', ?, 'Ayyan Farm Registrar')
+      ON DUPLICATE KEY UPDATE password_hash = ?;
+    `, [adminPasswordHash, adminPasswordHash]);
 
     // Check if animals table is empty, if so insert seed data
     const [rows] = await connection.query('SELECT COUNT(*) as cnt FROM animals');
