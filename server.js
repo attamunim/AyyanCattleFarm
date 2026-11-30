@@ -10,6 +10,7 @@ const helmet = require('helmet');
 const csrf = require('csurf');
 
 const app = express();
+app.set('trust proxy', 1); // Enable proxy trust for Railway / Render reverse proxy HTTPS cookies
 const PORT = process.env.PORT || 3000;
 
 // Security Headers with Helmet
