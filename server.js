@@ -262,9 +262,9 @@ app.use((err, req, res, next) => {
   res.status(500).send('<h1>500 - Server Error</h1><p>An unexpected error occurred. Please contact the administrator.</p>');
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🐄 Ayyan Cattle Farm running at http://localhost:${PORT}`);
-  console.log(`📊 Admin portal at http://localhost:${PORT}/admin`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`\n🐄 Ayyan Cattle Farm running at http://0.0.0.0:${PORT}`);
+  console.log(`📊 Admin portal at http://0.0.0.0:${PORT}/admin`);
   console.log(`   Login: admin / admin123\n`);
 });
 
