@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS animals (
   teeth VARCHAR(100),
   milk_yield_liters DECIMAL(6,2),
   lactation_stage VARCHAR(100),
-  location VARCHAR(200),
+  location VARCHAR(200) DEFAULT 'Toba Road, Shorkot, Jhang',
   vet_certified BOOLEAN DEFAULT TRUE,
   fmd_vaccinated BOOLEAN DEFAULT TRUE,
   image_url TEXT,
