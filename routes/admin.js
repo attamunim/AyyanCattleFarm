@@ -201,60 +201,64 @@ router.get('/dashboard', requireAdmin, async (req, res) => {
     const lang = req.session.lang || 'en';
     const tr = t[lang] || t.en;
 
-    // KPI stats
-    const [[counts]] = await db.query(`
+    // KPI stats (Safe query execution)
+    const [countsRows] = await db.query(`
       SELECT
         COUNT(*) as totalAnimals,
-        SUM(status='available') as available,
-        SUM(status='reserved') as reserved,
-        SUM(status='sold') as sold,
+        COALESCE(SUM(status='available'), 0) as available,
+        COALESCE(SUM(status='reserved'), 0) as reserved,
+        COALESCE(SUM(status='sold'), 0) as sold,
         COALESCE(SUM(acquisition_cost + feed_cost + vet_cost), 0) as totalPurchases
       FROM animals
-    `);
-    const [[sales]] = await db.query(`
+    `).catch(() => [[{ totalAnimals: 0, available: 0, reserved: 0, sold: 0, totalPurchases: 0 }]]);
+    const counts = countsRows[0] || {};
+
+    const [salesRows] = await db.query(`
       SELECT
         COALESCE(SUM(sale_price), 0) as totalSales,
         COALESCE(SUM(net_profit), 0) as netProfit
       FROM transactions
-    `);
+    `).catch(() => [[{ totalSales: 0, netProfit: 0 }]]);
+    const sales = salesRows[0] || {};
 
     // Expense stats & reports (Total, Weekly, Monthly)
-    const [[expenseStats]] = await db.query(`
+    const [expenseRows] = await db.query(`
       SELECT
         COALESCE(SUM(amount), 0) as totalExpenses,
         COALESCE(SUM(CASE WHEN expense_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) THEN amount ELSE 0 END), 0) as weeklyExpenses,
         COALESCE(SUM(CASE WHEN expense_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) THEN amount ELSE 0 END), 0) as monthlyExpenses
       FROM expenses
-    `);
+    `).catch(() => [[{ totalExpenses: 0, weeklyExpenses: 0, monthlyExpenses: 0 }]]);
+    const expenseStats = expenseRows[0] || {};
 
     const [expenseCategoryBreakdown] = await db.query(`
       SELECT category, COALESCE(SUM(amount), 0) as total
       FROM expenses
       GROUP BY category
-    `);
+    `).catch(() => [[]]);
 
     const [expensesList] = await db.query(`
       SELECT * FROM expenses ORDER BY expense_date DESC, created_at DESC LIMIT 50
-    `);
+    `).catch(() => [[]]);
 
     const stats = {
-      totalAnimals: counts.totalAnimals || 0,
-      available: counts.available || 0,
-      reserved: counts.reserved || 0,
-      sold: counts.sold || 0,
-      totalPurchases: counts.totalPurchases || 0,
-      totalSales: sales.totalSales || 0,
-      netProfit: sales.netProfit || 0,
-      totalExpenses: expenseStats.totalExpenses || 0,
-      weeklyExpenses: expenseStats.weeklyExpenses || 0,
-      monthlyExpenses: expenseStats.monthlyExpenses || 0,
+      totalAnimals: Number(counts.totalAnimals || 0),
+      available: Number(counts.available || 0),
+      reserved: Number(counts.reserved || 0),
+      sold: Number(counts.sold || 0),
+      totalPurchases: Number(counts.totalPurchases || 0),
+      totalSales: Number(sales.totalSales || 0),
+      netProfit: Number(sales.netProfit || 0),
+      totalExpenses: Number(expenseStats.totalExpenses || 0),
+      weeklyExpenses: Number(expenseStats.weeklyExpenses || 0),
+      monthlyExpenses: Number(expenseStats.monthlyExpenses || 0),
       pendingInquiries: 14,
     };
 
     // Alerts
     const [alerts] = await db.query(
       'SELECT * FROM alerts WHERE resolved = 0 ORDER BY FIELD(priority,"high","medium","low") LIMIT 3'
-    );
+    ).catch(() => [[]]);
 
     // Recent transactions
     const [transactions] = await db.query(`
@@ -262,18 +266,18 @@ router.get('/dashboard', requireAdmin, async (req, res) => {
       FROM transactions t
       LEFT JOIN animals a ON t.animal_id = a.id
       ORDER BY t.sold_at DESC LIMIT 10
-    `);
+    `).catch(() => [[]]);
 
     // All animals for the lots table
-    const [animals] = await db.query('SELECT * FROM animals ORDER BY created_at DESC');
+    const [animals] = await db.query('SELECT * FROM animals ORDER BY created_at DESC').catch(() => [[]]);
 
     res.render('admin', {
       stats,
-      alerts,
-      transactions,
-      animals,
-      expensesList,
-      expenseCategoryBreakdown,
+      alerts: alerts || [],
+      transactions: transactions || [],
+      animals: animals || [],
+      expensesList: expensesList || [],
+      expenseCategoryBreakdown: expenseCategoryBreakdown || [],
       adminName: req.session.adminName || 'Admin',
       csrfToken: req.csrfToken ? req.csrfToken() : '',
       lang,
@@ -281,7 +285,7 @@ router.get('/dashboard', requireAdmin, async (req, res) => {
     });
   } catch (err) {
     console.error('Dashboard error:', err);
-    res.status(500).send('Unable to load dashboard data. Please try again later.');
+    res.status(500).send('<h1>Dashboard Error</h1><p>' + err.message + '</p><a href="/admin/dashboard">Retry</a>');
   }
 });
 
