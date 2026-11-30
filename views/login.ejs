@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Admin Login — Ayyan Cattle Farm</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/custom.css"/>
+<style>@layer base{html,body{margin:0;padding:0;}}::-webkit-scrollbar{display:none;}</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={"theme":{"extend":{"colors":{"surface-container-highest":"#dde5db","on-secondary-container":"#436d57","background":"#f4fcf2","on-surface-variant":"#404942","on-surface":"#161d18","secondary-container":"#bfedd1","surface-container":"#e8f0e6","surface":"#f4fcf2","outline":"#707971","surface-container-low":"#eef6ec","primary":"#004527","surface-variant":"#dde5db","outline-variant":"#bfc9bf","on-secondary":"#ffffff","surface-container-lowest":"#ffffff","surface-container-high":"#e2eae1","primary-container":"#1b5e3b","on-primary":"#ffffff"},"spacing":{"space-md":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","gutter":"1.5rem"},"fontFamily":{"body-md":["Inter"],"label-md":["Inter"],"title-md":["Inter"],"headline-md":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}]}}}};
+</script>
+</head>
+<body class="bg-surface-container-low min-h-screen flex items-center justify-center font-body-md text-on-surface antialiased">
+<div class="w-full max-w-sm mx-auto px-4">
+  <div class="bg-surface-container-lowest rounded-2xl shadow-xl p-8">
+    <div class="flex flex-col items-center mb-8">
+      <img alt="Ayyan Cattle Farm Logo" class="h-10 w-auto mb-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVIkz8PS8fdrQpiol6WJbxHn5JC9Mv_028_61e6YMmK5OwK274JYvz1P1ONri5pJ4jNLM2XDvPoQw48R-KMp3YXAQrhq90yV-mbaMeyMTmx9xR1mzQ8ooQUVOueyjww_NkpRcVLOF1YnaiEuNmTfSnnhhTk42oUyKODMh70GAtqRaRV0jS6s45swRmXDT0na3CeVCrAEeO6-XuqRSIY2yhFj1Fr9F_cxgNYEN91A"/>
+      <h1 class="font-headline-md text-headline-md text-primary text-center">Ayyan Farm Admin Portal</h1>
+      <p class="font-body-sm text-on-surface-variant mt-1">Shorkot, Jhang — Secure Login</p>
+    </div>
+
+    <% if(error && error.length > 0) { %>
+    <div class="flash-error mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-base">error</span><%= error[0] %></div>
+    <% } %>
+
+    <form action="/admin/login" method="POST" class="space-y-4">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Username</label>
+        <input autofocus class="w-full h-11 px-3.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface font-body-md focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-colors" name="username" placeholder="admin" required type="text"/>
+      </div>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Password</label>
+        <input class="w-full h-11 px-3.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface font-body-md focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-colors" name="password" placeholder="••••••••" required type="password"/>
+      </div>
+      <button class="w-full h-11 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-md transition-colors shadow-md flex items-center justify-center gap-2 mt-2" type="submit">
+        <span class="material-symbols-outlined text-base">login</span>Sign In to Admin Portal
+      </button>
+    </form>
+    <div class="mt-6 pt-4 border-t border-outline-variant/30 text-center">
+      <a class="inline-flex items-center gap-1 text-primary font-label-md text-label-md hover:underline" href="/"><span class="material-symbols-outlined text-sm">storefront</span>View Ayyan Cattle Farm</a>
+    </div>
+  </div>
+</div>
+</body></html>

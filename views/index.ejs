@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Ayyan Cattle Farm - Shorkot, Jhang</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/custom.css"/>
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}}::-webkit-scrollbar{display:none;}</style>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+  <div class="h-20 max-w-[1440px] mx-auto px-6 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 shrink-0">
+      <div class="flex flex-col"><span class="font-bold text-lg text-emerald-900 leading-tight">Ayyan Cattle Farm</span><span class="text-xs text-gray-600 font-medium">Toba Road, Shorkot, Jhang</span></div>
+    </div>
+    <div class="hidden xl:flex items-center flex-1 max-w-md mx-4">
+      <form action="/animals" method="GET" class="flex w-full items-center bg-gray-100 rounded-lg px-3 py-1.5">
+        <select class="bg-transparent text-sm text-gray-700 pr-2 border-r border-gray-300 focus:outline-none cursor-pointer" name="category">
+          <option value="all">All Farm Lots</option>
+          <option value="cow">Cows & Bulls</option>
+          <option value="buffalo">Buffaloes</option>
+          <option value="goat">Goats & Sheep</option>
+          <option value="feedlot">Feedlot Calves</option>
+        </select>
+        <div class="flex items-center flex-1 pl-3"><span class="material-symbols-outlined text-gray-500 text-lg mr-1">search</span><input class="w-full bg-transparent text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none" placeholder="Search breed, tag ID..." type="text" name="breed"/></div>
+      </form>
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <a class="hidden sm:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors shadow-sm" href="https://wa.me/923007506844" target="_blank"><span class="material-symbols-outlined text-base">chat</span><span>WhatsApp: 0300-7506844</span></a>
+    </div>
+  </div>
+  <div class="bg-gray-50 border-t border-gray-200 hidden lg:block">
+    <div class="max-w-[1440px] mx-auto px-6">
+      <nav class="flex items-center gap-8 h-11 text-sm font-medium">
+        <a class="text-emerald-900 font-bold border-b-2 border-emerald-900 py-2.5" href="/">Home</a>
+        <a class="text-gray-700 hover:text-gray-900 py-2.5" href="/animals">Explore All Animals</a>
+        <a class="text-gray-700 hover:text-gray-900 py-2.5" href="/animals?category=cow">Cows & Bulls</a>
+        <a class="text-gray-700 hover:text-gray-900 py-2.5" href="/animals?category=buffalo">Buffaloes</a>
+        <a class="text-gray-700 hover:text-gray-900 py-2.5" href="/animals?category=goat">Goats & Sheep</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="w-full pt-20 bg-gray-50 min-h-screen">
+<div class="flex flex-col w-full">
+<!-- Hero Section -->
+<section class="relative w-full overflow-hidden bg-gray-100">
+  <div class="relative min-h-[520px] lg:min-h-[600px] flex items-center">
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMA9TcGkLsITEuvtssKu6K1QX4KzVNOaTDIWrsdi7NxtF-hDNF676PC6h5TE-m6_Gprxvc7Gj3lR0lv_01SSJ6ipQs5DBl0AKftkxBKNJGvzgUS4_n-ArCKz5OiTwExVk5Gc4CPPgUO2ImDOPWS4eF4twItp3i2aIzzerXF7Z5gOZusmZgjeLEqMxbr69SFYQE-WZvBIbczpDQH5mRnnQyfItadTPjTZs1TQVDJA');"></div>
+    <div class="relative z-10 max-w-[1440px] mx-auto px-6 py-12 w-full">
+      <div class="max-w-2xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+          <span>Toba Road, Waryam Wala Adda, Naseeb Abad, Shorkot, Jhang</span>
+        </div>
+        <div class="space-y-1">
+          <h1 class="text-4xl lg:text-5xl font-extrabold text-emerald-900 tracking-tight">Ayyan Cattle Farm Shorkot</h1>
+          <p class="text-lg font-semibold text-emerald-800">Purebred Sahiwal Cattle, Nili-Ravi Buffaloes & Quality Livestock</p>
+        </div>
+        <p class="text-gray-700 text-base leading-relaxed">Directly from our breeding farm in Shorkot, Jhang. Fully vet certified, vaccinated, and verified live weight lots. Contact: 0300-7506844 / 0345-7506844.</p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-emerald-900 text-white font-semibold hover:bg-emerald-800 transition-all shadow-md" href="#available-animals"><span class="material-symbols-outlined text-lg">explore</span><span>Explore Farm Animals</span></a>
+          <a class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-[#25D366] text-white font-semibold hover:bg-[#20ba59] transition-all shadow-sm" href="https://wa.me/923007506844" target="_blank"><span class="material-symbols-outlined text-xl">chat</span><span>WhatsApp: 0300-7506844</span></a>
+        </div>
+        <!-- Filter Form -->
+        <form action="/animals" id="filterForm" method="GET" class="mt-6 p-4 rounded-xl bg-white/95 backdrop-blur-md shadow-xl max-w-2xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="flex flex-col space-y-1">
+              <label class="text-xs text-gray-600 font-semibold">Category</label>
+              <select class="w-full h-10 px-2.5 rounded-lg border border-gray-300 bg-gray-50 text-sm text-gray-900 focus:outline-none" name="category">
+                <option value="all"<% if(!query.category || query.category==='all'){%> selected<%}%>>All Livestock</option>
+                <option value="cow"<% if(query.category==='cow'){%> selected<%}%>>Cows & Bulls</option>
+                <option value="buffalo"<% if(query.category==='buffalo'){%> selected<%}%>>Buffaloes</option>
+                <option value="goat"<% if(query.category==='goat'){%> selected<%}%>>Goats & Sheep</option>
+                <option value="feedlot"<% if(query.category==='feedlot'){%> selected<%}%>>Feedlot Calves</option>
+              </select>
+            </div>
+            <div class="flex flex-col space-y-1">
+              <label class="text-xs text-gray-600 font-semibold">Max Price (PKR)</label>
+              <select class="w-full h-10 px-2.5 rounded-lg border border-gray-300 bg-gray-50 text-sm text-gray-900 focus:outline-none" name="maxPrice">
+                <option value="any"<% if(!query.maxPrice || query.maxPrice==='any'){%> selected<%}%>>Any Budget</option>
+                <option value="300k"<% if(query.maxPrice==='300k'){%> selected<%}%>>Under 300,000</option>
+                <option value="600k"<% if(query.maxPrice==='600k'){%> selected<%}%>>Under 600,000</option>
+                <option value="1m"<% if(query.maxPrice==='1m'){%> selected<%}%>>Under 1,000,000</option>
+              </select>
+            </div>
+            <div class="flex flex-col space-y-1">
+              <label class="text-xs text-gray-600 font-semibold">Breed</label>
+              <select class="w-full h-10 px-2.5 rounded-lg border border-gray-300 bg-gray-50 text-sm text-gray-900 focus:outline-none" name="breed">
+                <option value="all"<% if(!query.breed || query.breed==='all'){%> selected<%}%>>All Purebreds</option>
+                <option value="sahiwal"<% if(query.breed==='sahiwal'){%> selected<%}%>>Pure Sahiwal</option>
+                <option value="nili-ravi"<% if(query.breed==='nili-ravi'){%> selected<%}%>>Nili-Ravi</option>
+                <option value="kamori"<% if(query.breed==='kamori'){%> selected<%}%>>Kamori</option>
+                <option value="cholistani"<% if(query.breed==='cholistani'){%> selected<%}%>>Cholistani</option>
+                <option value="beetal"<% if(query.breed==='beetal'){%> selected<%}%>>Beetal</option>
+              </select>
+            </div>
+            <div class="flex flex-col justify-end">
+              <button class="w-full h-10 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold flex items-center justify-center gap-1 transition-colors" type="submit">
+                <span class="material-symbols-outlined text-sm">search</span><span>Find</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- Value Props Sub-Bar -->
+  <div class="bg-white py-4 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-xl">verified</span></div><div><p class="font-semibold text-gray-900 text-sm">100% Vet Certified</p><p class="text-xs text-gray-500">Vaccinated & teeth verified</p></div></div>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-xl">payments</span></div><div><p class="font-semibold text-gray-900 text-sm">Direct Farm Pricing</p><p class="text-xs text-gray-500">No middleman commissions</p></div></div>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-xl">local_shipping</span></div><div><p class="font-semibold text-gray-900 text-sm">Safe Transit</p><p class="text-xs text-gray-500">Delivery across Jhang & Punjab</p></div></div>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-xl">call</span></div><div><p class="font-semibold text-gray-900 text-sm">Call: 0300-7506844</p><p class="text-xs text-gray-500">0345-7506844 available 24/7</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Featured Livestock Section -->
+<section class="bg-gray-50 py-12 w-full" id="available-animals">
+  <div class="max-w-[1440px] mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-900 text-xl">stars</span><span class="text-xs font-bold text-emerald-900 uppercase tracking-wider">Ayyan Cattle Farm Inventory</span></div><h2 class="text-2xl lg:text-3xl font-bold text-gray-900 tracking-tight mt-1">Available Livestock Lots</h2></div>
+      <div class="flex items-center gap-3"><span class="text-xs text-gray-600 bg-white px-3 py-2 rounded-lg shadow-sm border border-gray-200">Showing <strong class="text-gray-900"><%= animals.length %> of <%= totalAnimals %></strong> active lots</span><a class="inline-flex items-center gap-1 text-sm text-emerald-900 hover:underline font-semibold" href="/animals"><span>View All</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a></div>
+    </div>
+    <!-- Dynamic Animal Cards from DB -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% if(animals.length === 0) { %>
+      <div class="col-span-3 text-center py-16 text-gray-500">
+        <span class="material-symbols-outlined text-5xl mb-4 block">search_off</span>
+        <p class="text-lg font-semibold">No animals found matching your criteria.</p>
+        <a href="/" class="inline-flex items-center gap-1 mt-4 text-emerald-900 font-semibold hover:underline">Clear filters</a>
+      </div>
+      <% } %>
+      <% animals.forEach(function(a) { %>
+      <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-200">
+        <div class="relative h-72 w-full overflow-hidden bg-gray-100">
+          <img alt="<%= a.name || a.tag_id %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="<%= a.image_url || 'https://lh3.googleusercontent.com/aida-public/AB6AXuAF7WGcdvPcBKjsQ4uRqKyOjYxsBvTmG5DFAnmM3vydyS39WbgpVEmYmJz4ziBBg2hwcdfXawkaiNNlWn5BuTDhrhNcgeuRCAAOVjjdWf5Dmoe-WAUz3FpSuSSj7psbgTMJxG1BhuA89SNqqmfQ_m6boZD1JjOsLNM_J4rSjKw17p2FLshqWQ6c4H3OdXDXTSsAMNrkBfY3gTB1S00Jtrv8f5GrMLqkUa7q3UzyFg' %>"/>
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <% if(a.status === 'available') { %>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span>Available</span>
+            <% } else if(a.status === 'reserved') { %>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Reserved</span>
+            <% } else { %>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gray-200 text-gray-700 shadow-sm">Sold</span>
+            <% } %>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/90 backdrop-blur-md text-gray-900 shadow-sm font-mono">TAG: <%= a.tag_id %></span>
+          </div>
+          <div class="absolute bottom-3 left-3">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-900 text-white shadow-md"><%= a.breed %></span>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-emerald-900 transition-colors"><%= a.name || a.tag_id %></h3>
+                <p class="text-xs text-gray-500 flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm text-emerald-700">location_on</span><span><%= a.location || 'Toba Road, Shorkot, Jhang' %></span></p>
+              </div>
+              <div class="text-right">
+                <span class="text-xl font-bold text-emerald-900 block">Rs. <%= Number(a.price).toLocaleString('en-PK') %></span>
+                <span class="text-xs text-gray-500">Fixed PKR</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-4 p-3 rounded-lg bg-gray-50 text-xs">
+              <% if(a.weight_kg) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-800 text-base">scale</span><div><span class="text-gray-500 block">Weight</span><strong class="text-gray-900 font-semibold"><%= a.weight_kg %> KG</strong></div></div><% } %>
+              <% if(a.teeth) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-800 text-base">dentistry</span><div><span class="text-gray-500 block">Teeth</span><strong class="text-gray-900 font-semibold"><%= a.teeth %></strong></div></div><% } %>
+              <% if(a.milk_yield_liters) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-800 text-base">water_drop</span><div><span class="text-gray-500 block">Milk Yield</span><strong class="text-gray-900 font-semibold"><%= a.milk_yield_liters %> L/day</strong></div></div><% } %>
+              <% if(a.age_years) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-800 text-base">event</span><div><span class="text-gray-500 block">Age</span><span class="text-gray-900 font-semibold"><%= a.age_years %> Yrs</span></div></div><% } %>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <a href="/animals/<%= a.tag_id %>" class="w-full h-11 px-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-semibold flex items-center justify-center gap-1 transition-colors"><span class="material-symbols-outlined text-base">visibility</span><span>Details</span></a>
+            <% if(a.status === 'reserved') { %>
+            <button class="w-full h-11 px-3 rounded-lg bg-gray-200 text-gray-500 cursor-not-allowed text-sm font-semibold flex items-center justify-center gap-1" disabled type="button"><span class="material-symbols-outlined text-base">lock</span><span>Reserved</span></button>
+            <% } else { %>
+            <a href="https://wa.me/923007506844?text=Inquiry%20for%20<%= encodeURIComponent(a.name || a.tag_id) %>%20(TAG:%20<%= a.tag_id %>)" target="_blank" class="w-full h-11 px-3 rounded-lg bg-[#25D366] hover:bg-[#20ba59] text-white text-sm font-semibold flex items-center justify-center gap-1 transition-colors shadow-sm"><span class="material-symbols-outlined text-base">chat</span><span>WhatsApp</span></a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<!-- Contact & Location Box -->
+<section class="max-w-[1440px] mx-auto px-6 py-12 w-full">
+  <div class="rounded-2xl bg-white p-8 lg:p-12 shadow-md border border-gray-200 flex flex-col lg:flex-row items-center justify-between gap-8">
+    <div class="max-w-xl space-y-3">
+      <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Ayyan Cattle Farm Hub</span>
+      <h3 class="text-2xl font-bold text-emerald-900">Visit Us at Shorkot, Jhang</h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        <strong>Address:</strong> Toba Road, Waryam Wala Adda, Naseeb Abad, Shorkot, Jhang.<br/>
+        <strong>Phones:</strong> 0300-7506844, 0345-7506844.<br/>
+        Call or WhatsApp us anytime for live video inspection and farm visits.
+      </p>
+    </div>
+    <div class="w-full lg:w-auto flex flex-col sm:flex-row items-center gap-3">
+      <a href="https://wa.me/923007506844" target="_blank" class="w-full sm:w-auto h-12 px-6 rounded-lg bg-[#25D366] hover:bg-[#20ba59] text-white text-base font-semibold shrink-0 transition-colors flex items-center justify-center gap-2"><span class="material-symbols-outlined text-xl">chat</span>WhatsApp 0300-7506844</a>
+      <a href="https://wa.me/923457506844" target="_blank" class="w-full sm:w-auto h-12 px-6 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white text-base font-semibold shrink-0 transition-colors flex items-center justify-center gap-2"><span class="material-symbols-outlined text-xl">call</span>Call 0345-7506844</a>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer class="w-full bg-white border-t border-gray-200 py-8">
+  <div class="max-w-[1440px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+    <p>© 2025 Ayyan Cattle Farm, Shorkot, Jhang. All rights reserved. Phones: 0300-7506844, 0345-7506844.</p>
+    <div class="flex items-center gap-6"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-emerald-700 text-sm">check_circle</span>Direct Farm Sale</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-emerald-700 text-sm">check_circle</span>Vet Certified</span></div>
+  </div>
+</footer>
+<a class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-4 py-3 rounded-full shadow-lg transition-all hover:scale-105" href="https://wa.me/923007506844" target="_blank"><span class="material-symbols-outlined text-2xl">chat</span><span class="text-sm font-bold hidden sm:inline">0300-7506844</span></a>
+<script src="/js/main.js"></script>
+</body></html>

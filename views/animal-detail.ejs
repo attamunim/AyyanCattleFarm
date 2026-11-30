@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title><%= animal.name || animal.tag_id %> — Ayyan Cattle Farm</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/custom.css"/>
+<style>@layer base{html,body{margin:0;padding:0;}}::-webkit-scrollbar{display:none;}</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={"theme":{"extend":{"colors":{"surface-container-highest":"#dde5db","on-secondary-container":"#436d57","background":"#f4fcf2","tertiary-container":"#6e4c00","on-tertiary-fixed-variant":"#5f4100","on-surface-variant":"#404942","on-surface":"#161d18","secondary-container":"#bfedd1","surface-container":"#e8f0e6","surface":"#f4fcf2","outline":"#707971","surface-container-low":"#eef6ec","tertiary-fixed":"#ffdeaa","primary":"#004527","surface-variant":"#dde5db","outline-variant":"#bfc9bf","on-secondary":"#ffffff","surface-container-lowest":"#ffffff","surface-container-high":"#e2eae1","primary-container":"#1b5e3b","on-primary":"#ffffff","tertiary":"#503700","secondary":"#3d6751","error":"#ba1a1a"},"spacing":{"space-md":"1rem","space-lg":"1.5rem","space-xl":"2.5rem","space-sm":"0.5rem","gutter":"1.5rem"},"fontFamily":{"body-md":["Inter"],"label-md":["Inter"],"title-md":["Inter"],"headline-lg":["Inter"],"body-sm":["Inter"],"headline-sm":["Inter"],"currency-lg":["Inter"],"label-sm":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"currency-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}]}}}};
+</script>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm h-16 flex items-center px-gutter justify-between">
+  <a class="flex items-center gap-2 text-primary font-semibold hover:text-primary-container transition-colors" href="/"><span class="material-symbols-outlined">arrow_back</span><span>Back to Ayyan Cattle Farm</span></a>
+  <div class="flex items-center gap-2">
+    <a class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white px-3 py-1.5 rounded-lg font-label-md text-label-md font-semibold transition-colors" href="https://wa.me/923007506844?text=Inquiry%20for%20<%= encodeURIComponent(animal.name || animal.tag_id) %>%20(TAG:%20<%= animal.tag_id %>)" target="_blank"><span class="material-symbols-outlined text-base">chat</span>WhatsApp: 0300-7506844</a>
+  </div>
+</header>
+<main class="pt-16 min-h-screen bg-surface">
+  <div class="max-w-5xl mx-auto px-gutter py-space-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl">
+      <!-- Image -->
+      <div class="relative rounded-2xl overflow-hidden bg-surface-container h-80 lg:h-auto lg:min-h-[480px] shadow-lg">
+        <img alt="<%= animal.name || animal.tag_id %>" class="w-full h-full object-cover" src="<%= animal.image_url || 'https://lh3.googleusercontent.com/aida-public/AB6AXuAF7WGcdvPcBKjsQ4uRqKyOjYxsBvTmG5DFAnmM3vydyS39WbgpVEmYmJz4ziBBg2hwcdfXawkaiNNlWn5BuTDhrhNcgeuRCAAOVjjdWf5Dmoe-WAUz3FpSuSSj7psbgTMJxG1BhuA89SNqqmfQ_m6boZD1JjOsLNM_J4rSjKw17p2FLshqWQ6c4H3OdXDXTSsAMNrkBfY3gTB1S00Jtrv8f5GrMLqkUa7q3UzyFg' %>"/>
+        <div class="absolute top-4 left-4 flex items-center gap-2">
+          <% if(animal.status === 'available') { %><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-secondary-container text-on-secondary-container shadow"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>Available</span>
+          <% } else if(animal.status === 'reserved') { %><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant shadow"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Reserved</span>
+          <% } else { %><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-surface-container-highest text-outline shadow">Sold</span><% } %>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container-lowest/90 backdrop-blur-md text-on-surface shadow font-mono">TAG: <%= animal.tag_id %></span>
+        </div>
+        <div class="absolute bottom-4 left-4"><span class="px-2.5 py-1 rounded-lg text-[12px] font-semibold bg-primary text-on-primary shadow-md"><%= animal.breed %><% if(animal.breed_ur) { %> (<%= animal.breed_ur %>)<% } %></span></div>
+      </div>
+      <!-- Details -->
+      <div class="flex flex-col gap-space-md">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface"><%= animal.name || animal.tag_id %></h1>
+          <p class="flex items-center gap-1 text-on-surface-variant mt-1 font-body-md"><span class="material-symbols-outlined text-primary text-base">location_on</span><%= animal.location || 'Toba Road, Shorkot, Jhang' %></p>
+        </div>
+        <div class="flex items-baseline gap-3">
+          <span class="font-currency-lg text-currency-lg text-primary font-bold">Rs. <%= Number(animal.price).toLocaleString('en-PK') %></span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Fixed PKR</span>
+        </div>
+        <!-- Specs Grid -->
+        <div class="grid grid-cols-2 gap-3 p-4 rounded-xl bg-surface-container-low">
+          <% if(animal.weight_kg) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">scale</span><div><span class="text-on-surface-variant text-[11px] block">Live Weight</span><strong class="text-on-surface font-semibold"><%= animal.weight_kg %> KG</strong></div></div><% } %>
+          <% if(animal.teeth) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">dentistry</span><div><span class="text-on-surface-variant text-[11px] block">Teeth (دانت)</span><strong class="text-on-surface font-semibold"><%= animal.teeth %></strong></div></div><% } %>
+          <% if(animal.age_years) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">event</span><div><span class="text-on-surface-variant text-[11px] block">Age</span><strong class="text-on-surface font-semibold"><%= animal.age_years %> Years</strong></div></div><% } %>
+          <% if(animal.milk_yield_liters) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">water_drop</span><div><span class="text-on-surface-variant text-[11px] block">Daily Milk Yield</span><strong class="text-on-surface font-semibold"><%= animal.milk_yield_liters %> L/day</strong></div></div><% } %>
+          <% if(animal.lactation_stage) { %><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">badge</span><div><span class="text-on-surface-variant text-[11px] block">Lactation Stage</span><strong class="text-on-surface font-semibold"><%= animal.lactation_stage %></strong></div></div><% } %>
+          <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">health_and_safety</span><div><span class="text-on-surface-variant text-[11px] block">Veterinary Status</span><strong class="text-on-surface font-semibold text-primary">Certified</strong></div></div>
+        </div>
+        <% if(animal.description) { %><div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30"><p class="font-body-md text-body-md text-on-surface-variant leading-relaxed"><%= animal.description %></p></div><% } %>
+        <!-- CTAs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+          <a class="h-12 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold flex items-center justify-center gap-2 transition-colors shadow" href="https://wa.me/923007506844?text=Inquiry%20for%20<%= encodeURIComponent(animal.name || animal.tag_id) %>%20(TAG:%20<%= animal.tag_id %>)" target="_blank"><span class="material-symbols-outlined">chat</span>WhatsApp Inquire</a>
+          <% if(animal.status !== 'reserved') { %><a class="h-12 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-semibold flex items-center justify-center gap-2 transition-colors shadow" href="https://wa.me/923007506844?text=I%20want%20to%20reserve%20<%= encodeURIComponent(animal.name || animal.tag_id) %>%20(TAG:%20<%= animal.tag_id %>)" target="_blank"><span class="material-symbols-outlined">lock</span>Reserve Lot</a><% } else { %><button class="h-12 rounded-xl bg-surface-container-highest text-outline cursor-not-allowed font-semibold flex items-center justify-center gap-2" disabled><span class="material-symbols-outlined">lock</span>Reserved</button><% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<a class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-4 py-3 rounded-full shadow-lg transition-all hover:scale-105" href="https://wa.me/923007506844" target="_blank"><span class="material-symbols-outlined text-2xl">chat</span><span class="font-label-md text-label-md font-bold hidden sm:inline">0300-7506844</span></a>
+</body></html>

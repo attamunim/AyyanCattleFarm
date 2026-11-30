@@ -1,0 +1,89 @@
+/* Ayyan Cattle Farm - Custom CSS overrides */
+
+/* Toast notifications */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  animation: slideUp 0.3s ease;
+  min-width: 220px;
+  text-align: center;
+  justify-content: center;
+}
+
+.toast.success { background: #004527; color: #fff; }
+.toast.error { background: #ba1a1a; color: #fff; }
+.toast.info { background: #1b5e3b; color: #fff; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Status select styling in admin table */
+.status-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23707971' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 24px !important;
+  cursor: pointer;
+  border: 1.5px solid #bfc9bf;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: border-color 0.2s;
+}
+
+.status-select:focus { outline: none; border-color: #004527; }
+.status-select[data-status="available"] { color: #436d57; background-color: #bfedd1; border-color: #bfedd1; }
+.status-select[data-status="reserved"] { color: #5f4100; background-color: #ffdeaa; border-color: #ffdeaa; }
+.status-select[data-status="sold"] { color: #404942; background-color: #dde5db; border-color: #dde5db; }
+
+/* Modal overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+  background: #fff;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+}
+
+/* Scrollbar hide for Webkit */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
+
+/* Flash messages */
+.flash-success { background: #bfedd1; color: #004527; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 13px; font-weight: 600; }
+.flash-error { background: #ffdad6; color: #93000a; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 13px; font-weight: 600; }

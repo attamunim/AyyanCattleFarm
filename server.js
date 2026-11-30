@@ -1,0 +1,172 @@
+require('dotenv').config();
+const express = require('express');
+const session = require('express-session');
+const flash = require('connect-flash');
+const path = require('path');
+const mysql = require('mysql2/promise');
+const helmet = require('helmet');
+const csrf = require('csurf');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Security Headers with Helmet
+// Allow CDN scripts and fonts used by Tailwind and Google Fonts
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          "https://cdn.tailwindcss.com",
+        ],
+        styleSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          "https://fonts.googleapis.com",
+        ],
+        fontSrc: [
+          "'self'",
+          "https://fonts.gstatic.com",
+        ],
+        imgSrc: [
+          "'self'",
+          "data:",
+          "https://lh3.googleusercontent.com",
+        ],
+        connectSrc: ["'self'"],
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+  })
+);
+
+// MySQL connection pool
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || 'localhost',
+  port: parseInt(process.env.DB_PORT) || 3306,
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'mawashi_mandi',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+});
+
+// Make pool available to routes
+app.locals.db = pool;
+
+// Test MySQL connection & initialize tables on startup
+pool.getConnection()
+  .then(async (connection) => {
+    console.log('✅ Connected to MySQL database successfully!');
+    try {
+      await connection.query(`
+        CREATE TABLE IF NOT EXISTS expenses (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          title VARCHAR(200) NOT NULL,
+          category ENUM('feed','veterinary','labor','utilities','maintenance','transport','other') DEFAULT 'feed',
+          amount DECIMAL(12,2) NOT NULL,
+          expense_date DATE NOT NULL,
+          notes TEXT,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+      `);
+      console.log('✅ Database tables verified/initialized successfully!');
+    } catch (tblErr) {
+      console.error('Table init error:', tblErr.message);
+    }
+    connection.release();
+  })
+  .catch(err => {
+    console.error('\n❌ Database Connection Error: Could not connect to MySQL at localhost:3306.');
+    console.error('   Please ensure MySQL / XAMPP / WAMP is running and the database "mawashi_mandi" exists.');
+    console.error('   Details:', err.message, '\n');
+  });
+
+// View engine
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+// Body & static parsers
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Secure Session Cookie Configuration
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret && process.env.NODE_ENV === 'production') {
+  throw new Error('FATAL: SESSION_SECRET must be set in production!');
+}
+
+app.use(
+  session({
+    secret: sessionSecret || 'mawashi-secret-2025',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      maxAge: 24 * 60 * 60 * 1000,
+      httpOnly: true, // Mitigate XSS cookie theft
+      sameSite: 'lax', // Mitigate CSRF
+      secure: process.env.NODE_ENV === 'production', // true over HTTPS
+    },
+  })
+);
+app.use(flash());
+
+// CSRF Protection middleware
+const csrfProtection = csrf({ cookie: false });
+
+// Apply CSRF to form/admin routes, exclude stateless /api
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    return next();
+  }
+  csrfProtection(req, res, (err) => {
+    if (err) {
+      if (err.code === 'EBADCSRFTOKEN') {
+        req.flash('error', 'Session expired or invalid form submission. Please try again.');
+        return res.status(403).redirect(req.headers.referer || '/admin');
+      }
+      return next(err);
+    }
+    next();
+  });
+});
+
+// Global locals for views
+app.use((req, res, next) => {
+  res.locals.session = req.session;
+  res.locals.messages = req.flash();
+  res.locals.csrfToken = req.csrfToken ? req.csrfToken() : '';
+  next();
+});
+
+// Routes
+app.use('/', require('./routes/index'));
+app.use('/admin', require('./routes/admin'));
+app.use('/api', require('./routes/api'));
+
+// 404
+app.use((req, res) => {
+  res.status(404).send('<h1>404 - Page not found</h1><a href="/">← Back to Ayyan Cattle Farm</a>');
+});
+
+// Generic & Sanitized Error Handler (Prevent Stack Trace & Internal DB Leakage)
+app.use((err, req, res, next) => {
+  console.error('Unhandled Application Error:', err);
+  if (res.headersSent) {
+    return next(err);
+  }
+  res.status(500).send('<h1>500 - Server Error</h1><p>An unexpected error occurred. Please contact the administrator.</p>');
+});
+
+app.listen(PORT, () => {
+  console.log(`\n🐄 Ayyan Cattle Farm running at http://localhost:${PORT}`);
+  console.log(`📊 Admin portal at http://localhost:${PORT}/admin`);
+  console.log(`   Login: admin / admin123\n`);
+});
+
+module.exports = { app, pool };
