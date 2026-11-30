@@ -50,11 +50,11 @@ if (rawUrl && typeof rawUrl === 'string' && rawUrl.trim() !== '' && !rawUrl.incl
   dbConfig = rawUrl.trim();
 } else {
   dbConfig = {
-    host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
+    host: process.env.DB_HOST || process.env.MYSQLHOST || 'fdb1030.atspace.me',
     port: parseInt(process.env.DB_PORT || process.env.MYSQLPORT) || 3306,
-    user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
-    password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '',
-    database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'railway',
+    user: process.env.DB_USER || process.env.MYSQLUSER || '4797612_cattlefarm',
+    password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || 'nine1122',
+    database: process.env.DB_NAME || process.env.MYSQLDATABASE || '4797612_cattlefarm',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
