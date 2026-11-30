@@ -39,6 +39,7 @@ app.use(
           "https://lh3.googleusercontent.com",
         ],
         connectSrc: ["'self'"],
+        scriptSrcAttr: ["'unsafe-inline'"],
       },
     },
     crossOriginEmbedderPolicy: false,
