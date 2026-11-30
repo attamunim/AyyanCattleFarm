@@ -2,6 +2,32 @@ const router = require('express').Router();
 const bcrypt = require('bcrypt');
 const rateLimit = require('express-rate-limit');
 const requireAdmin = require('../middleware/auth');
+const multer = require('multer');
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, cb) =>
+    cb(null, ['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.mimetype)),
+});
+const uploadPhoto = (req, res, next) =>
+  upload.single('image')(req, res, (err) => {
+    if (err) {
+      req.flash('error', err.code === 'LIMIT_FILE_SIZE' ? 'Photo must be 5 MB or smaller.' : 'Photo upload failed.');
+      return res.redirect('/admin/dashboard');
+    }
+    next();
+  });
+
+// Store the uploaded photo in MySQL (Railway disks are ephemeral) and return its public path
+async function savePhoto(db, animalId, file) {
+  await db.query(
+    `INSERT INTO animal_images (animal_id, mime, data) VALUES (?,?,?)
+     ON DUPLICATE KEY UPDATE mime = VALUES(mime), data = VALUES(data)`,
+    [animalId, file.mimetype, file.buffer]
+  );
+  const path = `/animal-image/${animalId}?v=${Date.now()}`;
+  await db.query('UPDATE animals SET image_url = ? WHERE id = ?', [path, animalId]);
+}
 
 // Business Translations (English & Normal Business Urdu)
 const t = {
@@ -300,13 +326,13 @@ function sanitizeUrl(url) {
 }
 
 // POST /admin/animals - Add new animal
-router.post('/animals', requireAdmin, async (req, res) => {
+router.post('/animals', requireAdmin, uploadPhoto, async (req, res) => {
   try {
     const db = req.app.locals.db;
     const {
       tag_id, name, category, breed, breed_ur, status, price,
       weight_kg, age_years, teeth, milk_yield_liters, lactation_stage,
-      location, image_url, description, acquisition_cost, feed_cost, vet_cost
+      location, description, acquisition_cost, feed_cost, vet_cost
     } = req.body;
 
     if (!tag_id || !category || !breed || !price) {
@@ -318,13 +344,12 @@ router.post('/animals', requireAdmin, async (req, res) => {
     const cleanAcquisition = Math.max(0, parseFloat(acquisition_cost) || 0);
     const cleanFeed = Math.max(0, parseFloat(feed_cost) || 0);
     const cleanVet = Math.max(0, parseFloat(vet_cost) || 0);
-    const safeImageUrl = sanitizeUrl(image_url);
 
-    await db.query(`
+    const [insertResult] = await db.query(`
       INSERT INTO animals (tag_id, name, category, breed, breed_ur, status, price,
         weight_kg, age_years, teeth, milk_yield_liters, lactation_stage,
-        location, image_url, description, acquisition_cost, feed_cost, vet_cost)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        location, description, acquisition_cost, feed_cost, vet_cost)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     `, [
       String(tag_id).trim(),
       name ? String(name).trim() : null,
@@ -339,12 +364,12 @@ router.post('/animals', requireAdmin, async (req, res) => {
       milk_yield_liters ? parseFloat(milk_yield_liters) : null,
       lactation_stage ? String(lactation_stage).trim() : null,
       location ? String(location).trim() : 'Toba Road, Shorkot, Jhang',
-      safeImageUrl,
       description ? String(description).trim() : null,
       cleanAcquisition,
       cleanFeed,
       cleanVet
     ]);
+    if (req.file) await savePhoto(db, insertResult.insertId, req.file);
 
     req.flash('success', 'Animal lot added successfully!');
     res.redirect('/admin/dashboard');
@@ -356,14 +381,14 @@ router.post('/animals', requireAdmin, async (req, res) => {
 });
 
 // POST /admin/animals/:id/update - Update animal
-router.post('/animals/:id/update', requireAdmin, async (req, res) => {
+router.post('/animals/:id/update', requireAdmin, uploadPhoto, async (req, res) => {
   try {
     const db = req.app.locals.db;
     const animalId = parseInt(req.params.id);
     const {
       tag_id, name, category, breed, breed_ur, status, price,
       weight_kg, age_years, teeth, milk_yield_liters, lactation_stage,
-      location, image_url, description, acquisition_cost, feed_cost, vet_cost
+      location, description, acquisition_cost, feed_cost, vet_cost
     } = req.body;
 
     if (!tag_id || !category || !breed || !price) {
@@ -375,13 +400,12 @@ router.post('/animals/:id/update', requireAdmin, async (req, res) => {
     const cleanAcquisition = Math.max(0, parseFloat(acquisition_cost) || 0);
     const cleanFeed = Math.max(0, parseFloat(feed_cost) || 0);
     const cleanVet = Math.max(0, parseFloat(vet_cost) || 0);
-    const safeImageUrl = sanitizeUrl(image_url);
 
     await db.query(`
       UPDATE animals SET
         tag_id = ?, name = ?, category = ?, breed = ?, breed_ur = ?, status = ?, price = ?,
         weight_kg = ?, age_years = ?, teeth = ?, milk_yield_liters = ?, lactation_stage = ?,
-        location = ?, image_url = ?, description = ?, acquisition_cost = ?, feed_cost = ?, vet_cost = ?
+        location = ?, description = ?, acquisition_cost = ?, feed_cost = ?, vet_cost = ?
       WHERE id = ?
     `, [
       String(tag_id).trim(),
@@ -397,13 +421,13 @@ router.post('/animals/:id/update', requireAdmin, async (req, res) => {
       milk_yield_liters ? parseFloat(milk_yield_liters) : null,
       lactation_stage ? String(lactation_stage).trim() : null,
       location ? String(location).trim() : 'Toba Road, Shorkot, Jhang',
-      safeImageUrl,
       description ? String(description).trim() : null,
       cleanAcquisition,
       cleanFeed,
       cleanVet,
       animalId
     ]);
+    if (req.file) await savePhoto(db, animalId, req.file);
 
     req.flash('success', 'Animal lot updated successfully!');
     res.redirect('/admin/dashboard');

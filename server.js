@@ -179,6 +179,14 @@ async function initDatabase() {
       );
     `);
 
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS animal_images (
+        animal_id INT PRIMARY KEY,
+        mime VARCHAR(50) NOT NULL,
+        data MEDIUMBLOB NOT NULL
+      );
+    `);
+
     const adminPasswordHash = await bcrypt.hash('admin123', 10);
     await connection.query(`
       INSERT INTO admin_users (username, password_hash, name)
@@ -287,6 +295,18 @@ app.use((req, res, next) => {
 });
 
 // Routes
+app.get('/animal-image/:id', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT mime, data FROM animal_images WHERE animal_id = ?', [parseInt(req.params.id)]);
+    if (!rows.length) return res.status(404).end();
+    res.set('Content-Type', rows[0].mime);
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.send(rows[0].data);
+  } catch (e) {
+    res.status(500).end();
+  }
+});
+
 app.use('/', require('./routes/index'));
 app.use('/admin', require('./routes/admin'));
 app.use('/api', require('./routes/api'));
