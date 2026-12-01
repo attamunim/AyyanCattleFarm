@@ -32,4 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (icon) icon.classList.add('rotate-180');
     }
   };
+
+  // Mobile nav toggle
+  window.togglePublicNav = function() {
+    const nav = document.getElementById('publicMobileNav');
+    if (nav) nav.classList.toggle('hidden');
+  };
 });
